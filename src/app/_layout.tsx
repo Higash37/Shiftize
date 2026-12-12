@@ -20,6 +20,7 @@ import { useBasicFonts } from "@/common/common-utils/performance/fontLoader";
 import { ErrorBoundary } from "@/common/common-ui/ui-error/ErrorBoundary";
 
 import { initializeServices } from "@/services/initializeServices";
+import { getMissingSupabaseEnvVariables } from "@/services/supabase/supabase-client";
 
 import { MD3ThemeProvider, useMD3Theme } from "@/common/common-theme/md3";
 
@@ -100,6 +101,56 @@ export default function RootLayout() {
 
   if (!fontsLoaded && !fontError) {
     return null;
+  }
+
+  const missingSupabaseEnvVariables = getMissingSupabaseEnvVariables();
+  if (missingSupabaseEnvVariables.length > 0) {
+    return (
+      <SafeAreaProvider>
+        <View
+          style={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 24,
+            backgroundColor: "#FAFAFA",
+          }}
+        >
+          <Text
+            style={{
+              marginBottom: 12,
+              color: "#B3261E",
+              fontSize: 20,
+              fontWeight: "700",
+              textAlign: "center",
+            }}
+          >
+            Supabaseの設定が必要です
+          </Text>
+          <Text
+            style={{
+              marginBottom: 12,
+              color: "#424242",
+              fontSize: 14,
+              textAlign: "center",
+            }}
+          >
+            次の環境変数を設定して、アプリを再起動してください。
+          </Text>
+          <Text
+            selectable
+            style={{
+              color: "#B3261E",
+              fontFamily: "monospace",
+              fontSize: 13,
+              textAlign: "center",
+            }}
+          >
+            {missingSupabaseEnvVariables.join("\n")}
+          </Text>
+        </View>
+      </SafeAreaProvider>
+    );
   }
 
   return (
