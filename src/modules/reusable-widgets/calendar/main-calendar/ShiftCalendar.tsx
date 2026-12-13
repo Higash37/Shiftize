@@ -77,11 +77,8 @@ export const ShiftCalendar: React.FC<ShiftCalendarProps> = ({
       width: "96%",
       maxWidth: 480,
       alignSelf: "center",
+      ...(scale !== 1 ? { transform: [{ scale }] } : {}),
     };
-
-    if (scale !== 1) {
-      calendarStyle.transform = [{ scale }];
-    }
 
     const containerStyle: ViewStyle = {
 

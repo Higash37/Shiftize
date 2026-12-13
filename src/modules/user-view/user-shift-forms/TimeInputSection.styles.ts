@@ -1,14 +1,13 @@
 
 import { StyleSheet } from "react-native";
 import { MD3Theme } from "@/common/common-theme/md3/MD3Theme.types";
-import { TimeInputSectionStyles } from "./TimeInputSection.types";
 import {
   shiftUIConstants,
   shiftUIStyles,
 } from "../user-shift-utils/ui-constants";
 
 export const createTimeInputSectionStyles = (theme: MD3Theme) =>
-  StyleSheet.create<TimeInputSectionStyles>({
+  StyleSheet.create({
     ...shiftUIStyles,
     container: {
       ...shiftUIStyles.container,

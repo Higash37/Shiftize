@@ -2,10 +2,9 @@
 
 import { StyleSheet } from "react-native";
 import { MD3Theme } from "@/common/common-theme/md3/MD3Theme.types";
-import { ShiftCalendarStyles } from "./ShiftCalendar.types";
 
 export const createShiftCalendarStyles = (theme: MD3Theme) =>
-  StyleSheet.create<ShiftCalendarStyles>({
+  StyleSheet.create({
 
     container: {
       alignItems: "center",

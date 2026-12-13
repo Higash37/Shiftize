@@ -7,6 +7,7 @@ import {
   Text,
   Modal,
   Alert,
+  ScrollViewInstance,
 } from "react-native";
 import { useRouter, useNavigation } from "expo-router";
 import { ServiceProvider } from "@/services/ServiceProvider";
@@ -61,7 +62,7 @@ export const UserShiftList = () => {
 
   const [comments, setComments] = useState("");
 
-  const scrollViewRef = useRef<ScrollView | null>(null);
+  const scrollViewRef = useRef<ScrollViewInstance | null>(null);
 
   const shiftPositionsRef = useRef<Record<string, number>>({});
 

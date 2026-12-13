@@ -16,7 +16,7 @@ export type BoxStyleName =
   | `shadow_${Shadow}`
   | "base";
 
-export interface BoxProps extends Omit<ViewProps, 'style'>, FlexContainerProps, BaseComponentProps {
+export interface BoxProps extends Omit<ViewProps, "style" | "testID">, FlexContainerProps, BaseComponentProps {
 
   variant?: Variant;
 

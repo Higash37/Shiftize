@@ -1,10 +1,9 @@
 
 import { StyleSheet } from "react-native";
 import { MD3Theme } from "@/common/common-theme/md3/MD3Theme.types";
-import { MultiDatePickerStyles } from "./types";
 
 export const createMultiDatePickerStyles = (theme: MD3Theme) =>
-  StyleSheet.create<MultiDatePickerStyles>({
+  StyleSheet.create({
     container: {
       marginBottom: theme.spacing.xxl,
       backgroundColor: theme.colorScheme.surface,

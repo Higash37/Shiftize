@@ -1,12 +1,12 @@
 
 
 import { useMemo } from "react";
-import { StyleSheet } from "react-native";
+import { ImageStyle, TextStyle, ViewStyle } from "react-native";
 import { useMD3Theme } from "./MD3ThemeContext";
 import { MD3Theme } from "./MD3Theme.types";
 
 export function useThemedStyles<
-  T extends StyleSheet.NamedStyles<T> | StyleSheet.NamedStyles<any>,
+  T extends Record<string, ViewStyle | TextStyle | ImageStyle>,
 >(factory: (theme: MD3Theme) => T): T {
 
   const theme = useMD3Theme();

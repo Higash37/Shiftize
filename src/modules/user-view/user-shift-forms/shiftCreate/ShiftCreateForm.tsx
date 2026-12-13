@@ -17,7 +17,7 @@ import { shiftCreateFormStyles as styles } from "./styles";
 import ShiftCreateFormContent from "./ShiftCreateFormContent";
 import type { Shift, ClassTimeSlot } from "@/common/common-models/ModelIndex";
 import { calculateDurationHours, timeStringToMinutes } from "@/common/common-utils/util-shift/wageCalculator";
-import type { FlexAlignType } from "react-native";
+import type { ViewStyle } from "react-native";
 import ChangePassword from "@/modules/reusable-widgets/user-management/user-props/ChangePassword";
 
 export const ShiftCreateForm: React.FC<ShiftCreateFormProps> = ({
@@ -83,7 +83,7 @@ export const ShiftCreateForm: React.FC<ShiftCreateFormProps> = ({
     ? {
         ...styles.container,
         width: width * 0.6,
-        alignSelf: "center" as FlexAlignType,
+        alignSelf: "center" as ViewStyle["alignSelf"],
       }
     : styles.container;
 

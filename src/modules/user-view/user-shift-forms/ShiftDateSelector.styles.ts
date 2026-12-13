@@ -1,10 +1,9 @@
 
 import { StyleSheet } from "react-native";
 import { MD3Theme } from "@/common/common-theme/md3/MD3Theme.types";
-import { ShiftDateSelectorStyles } from "./types";
 
 export const createShiftDateSelectorStyles = (theme: MD3Theme) =>
-  StyleSheet.create<ShiftDateSelectorStyles>({
+  StyleSheet.create({
     container: {
       borderRadius: theme.shape.small,
       overflow: "hidden" as const,
