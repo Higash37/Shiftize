@@ -7,7 +7,7 @@ import { AuthProvider } from "@/services/auth/AuthContext";
 import { StatusBar } from "expo-status-bar";
 import { View, Text, TextInput, Platform } from "react-native";
 
-import { ThemeProvider } from "@react-navigation/native";
+import { ThemeProvider } from "expo-router/react-navigation";
 
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -86,7 +86,7 @@ function RootLayoutNav() {
   return (
     <>
       {}
-      <StatusBar style="dark" backgroundColor={colorScheme.surface} />
+      <StatusBar style="dark" />
       {}
       <View style={{ flex: 1, backgroundColor: colorScheme.surface }}>
         {}

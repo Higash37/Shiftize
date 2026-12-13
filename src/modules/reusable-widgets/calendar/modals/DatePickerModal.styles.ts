@@ -1,28 +1,10 @@
 
 
-import { StyleSheet, ViewStyle, TextStyle } from "react-native";
+import { StyleSheet } from "react-native";
 import { MD3Theme } from "@/common/common-theme/md3/MD3Theme.types";
 
-interface DatePickerModalStyles {
-  modalOverlay: ViewStyle;
-  modalContainer: ViewStyle;
-  modalContent: ViewStyle;
-  modalTitle: TextStyle;
-  pickerContainer: ViewStyle;
-  pickerItem: ViewStyle;
-  selectedItem: ViewStyle;
-  pickerText: TextStyle;
-  selectedText: TextStyle;
-  monthGrid: ViewStyle;
-  monthItem: ViewStyle;
-  monthItemText: TextStyle;
-  modalButtons: ViewStyle;
-  modalButton: ViewStyle;
-  modalButtonText: TextStyle;
-}
-
 export const createDatePickerModalStyles = (theme: MD3Theme) =>
-  StyleSheet.create<DatePickerModalStyles>({
+  StyleSheet.create({
 
     modalOverlay: {
       flex: 1,

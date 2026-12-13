@@ -2,7 +2,6 @@
 
 import { StyleSheet, Platform, Dimensions } from "react-native";
 import { MD3Theme } from "@/common/common-theme/md3/MD3Theme.types";
-import { CalendarModalStyles } from "./CalendarModal.types";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
 
@@ -11,7 +10,7 @@ export const CALENDAR_WIDTH = Math.min(SCREEN_WIDTH - 32, 400);
 export const DAY_WIDTH = Math.floor(CALENDAR_WIDTH / 7);
 
 export const createCalendarModalStyles = (theme: MD3Theme) =>
-  StyleSheet.create<CalendarModalStyles>({
+  StyleSheet.create({
 
     overlay: {
       flex: 1,

@@ -1,7 +1,6 @@
 
 import { StyleSheet } from "react-native";
 import { MD3Theme } from "@/common/common-theme/md3/MD3Theme.types";
-import { TimeSelectStyles } from "./TimeSelect.types";
 import {
   shiftUIConstants,
   shiftUIStyles,
@@ -11,7 +10,7 @@ export const createTimeSelectStyles = (
   theme: MD3Theme,
   breakpoint: { isMobile: boolean; isTablet: boolean; isDesktop: boolean },
 ) =>
-  StyleSheet.create<TimeSelectStyles>({
+  StyleSheet.create({
     ...shiftUIStyles,
     container: {
       ...shiftUIStyles.container,

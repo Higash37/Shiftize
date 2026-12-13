@@ -5,6 +5,7 @@
     // null安全・暗黙any禁止などを有効化
     // バグの早期発見を優先
     "strict": true,
+    "ignoreDeprecations": "6.0",
     // モジュールは最新のES仕様を維持
     // Expo環境ではtscは型チェックのみを行い、
     // 実際の変換はMetro/Babelが担当する。

@@ -1,7 +1,7 @@
 
 
 import React, { useState, useMemo, useRef } from "react";
-import { View, ScrollView, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, ScrollView, Text, TouchableOpacity, StyleSheet, ScrollViewInstance, ViewInstance } from "react-native";
 import { AntDesign } from "@expo/vector-icons";
 import { ShiftCalendar } from "../../calendar/main-calendar/ShiftCalendar";
 import { PayrollList } from "./PayrollList";
@@ -41,8 +41,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     format(selectedDate, "yyyy-MM-dd")
   );
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
-  const scrollViewRef = useRef<ScrollView>(null);
-  const shiftRefs = useRef<{ [key: string]: View | null }>({}).current;
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
+  const shiftRefs = useRef<{ [key: string]: ViewInstance | null }>({}).current;
 
   const [currentMonth, setCurrentMonth] = useState(format(selectedDate, "yyyy-MM-dd"));
 

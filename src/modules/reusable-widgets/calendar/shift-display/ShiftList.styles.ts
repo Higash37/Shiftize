@@ -2,7 +2,6 @@
 
 import { StyleSheet } from "react-native";
 import { MD3Theme } from "@/common/common-theme/md3/MD3Theme.types";
-import { ShiftListStyles } from "./ShiftList.types";
 import { ShiftStatus } from "@/common/common-models/ModelIndex";
 
 export const getStatusColor = (theme: MD3Theme, status: ShiftStatus) => {
@@ -10,7 +9,7 @@ export const getStatusColor = (theme: MD3Theme, status: ShiftStatus) => {
 };
 
 export const createShiftListStyles = (theme: MD3Theme) =>
-  StyleSheet.create<ShiftListStyles>({
+  StyleSheet.create({
 
     container: {
       padding: theme.spacing.lg,

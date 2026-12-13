@@ -11,7 +11,7 @@ export type InputStyleName =
   | "errorText";
 
 export interface InputProps
-  extends Omit<TextInputProps, "style">,
+  extends Omit<TextInputProps, "style" | "testID">,
     BaseComponentProps {
 
   label?: string;

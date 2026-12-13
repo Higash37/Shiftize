@@ -6,6 +6,7 @@ import {
   ScrollView,
   Text,
   Alert,
+  ScrollViewInstance,
 } from "react-native";
 import { ShiftCalendar } from "@/modules/reusable-widgets/calendar/main-calendar/ShiftCalendar";
 import { colors } from "@/common/common-constants/ThemeConstants";
@@ -72,7 +73,7 @@ export const MasterShiftListView: React.FC<MasterShiftListViewProps> = ({
   const [displayMonth, setDisplayMonth] = useState<string | null>(null);
   const [selectedShiftId, setSelectedShiftId] = useState<string | null>(null);
   const [isCalendarMounted, setIsCalendarMounted] = useState(false);
-  const scrollViewRef = useRef<ScrollView | null>(null);
+  const scrollViewRef = useRef<ScrollViewInstance | null>(null);
   const shiftPositionsRef = useRef<Record<string, number>>({});
 
   const ganttBaseStyles = useThemedStyles(createGanttChartMonthViewStyles);

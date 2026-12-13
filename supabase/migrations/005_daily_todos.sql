@@ -22,13 +22,13 @@ ALTER TABLE todo_templates ENABLE ROW LEVEL SECURITY;
 -- セキュリティ修正: USING(true) はRLSを実質無効化するため、
 -- store_id ベースの認可チェックに変更。同じ店舗のユーザーのみアクセス可能
 CREATE POLICY "todo_templates_select" ON todo_templates FOR SELECT
-  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()::text));
+  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()));
 CREATE POLICY "todo_templates_insert" ON todo_templates FOR INSERT
-  WITH CHECK (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()::text));
+  WITH CHECK (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()));
 CREATE POLICY "todo_templates_update" ON todo_templates FOR UPDATE
-  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()::text));
+  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()));
 CREATE POLICY "todo_templates_delete" ON todo_templates FOR DELETE
-  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()::text));
+  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()));
 
 -- ============================================
 -- Daily Todos テーブル
@@ -68,13 +68,13 @@ ALTER TABLE daily_todos ENABLE ROW LEVEL SECURITY;
 -- セキュリティ修正: USING(true) はRLSを実質無効化するため、
 -- store_id ベースの認可チェックに変更。同じ店舗のユーザーのみアクセス可能
 CREATE POLICY "daily_todos_select" ON daily_todos FOR SELECT
-  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()::text));
+  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()));
 CREATE POLICY "daily_todos_insert" ON daily_todos FOR INSERT
-  WITH CHECK (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()::text));
+  WITH CHECK (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()));
 CREATE POLICY "daily_todos_update" ON daily_todos FOR UPDATE
-  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()::text));
+  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()));
 CREATE POLICY "daily_todos_delete" ON daily_todos FOR DELETE
-  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()::text));
+  USING (store_id IN (SELECT store_id FROM users WHERE uid = auth.uid()));
 
 -- ============================================
 -- Todo コメントテーブル
@@ -101,18 +101,18 @@ ALTER TABLE todo_comments ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "todo_comments_select" ON todo_comments FOR SELECT
   USING (todo_id IN (
     SELECT id FROM daily_todos WHERE store_id IN (
-      SELECT store_id FROM users WHERE uid = auth.uid()::text
+      SELECT store_id FROM users WHERE uid = auth.uid()
     )
   ));
 CREATE POLICY "todo_comments_insert" ON todo_comments FOR INSERT
   WITH CHECK (todo_id IN (
     SELECT id FROM daily_todos WHERE store_id IN (
-      SELECT store_id FROM users WHERE uid = auth.uid()::text
+      SELECT store_id FROM users WHERE uid = auth.uid()
     )
   ));
 CREATE POLICY "todo_comments_delete" ON todo_comments FOR DELETE
   USING (todo_id IN (
     SELECT id FROM daily_todos WHERE store_id IN (
-      SELECT store_id FROM users WHERE uid = auth.uid()::text
+      SELECT store_id FROM users WHERE uid = auth.uid()
     )
   ));

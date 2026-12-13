@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
-import { Image, ImageProps, View, StyleSheet, Platform } from "react-native";
+import { Image, ImageProps, View, StyleSheet, Platform, ViewInstance } from "react-native";
 import "./OptimizedImage.css";
 
 interface OptimizedImageProps extends Omit<ImageProps, "source" | "src"> {
@@ -32,7 +32,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
   const [shouldLoad, setShouldLoad] = useState(!lazy);
-  const imageRef = useRef<View>(null);
+  const imageRef = useRef<ViewInstance>(null);
 
   useEffect(() => {
     if (!lazy || shouldLoad) return;

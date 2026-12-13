@@ -22,7 +22,7 @@ import {
 import { ja } from "date-fns/locale";
 import { ShiftItem } from "@/common/common-models/ModelIndex";
 import { escapeHtml } from "@/common/common-utils/util-validation/inputValidation";
-import jsPDF from "jspdf";
+import { jsPDF } from "jspdf/dist/jspdf.es.min.js";
 import html2canvas from "html2canvas";
 import { colors } from "@/common/common-constants/ThemeConstants";
 

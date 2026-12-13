@@ -135,11 +135,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
           {}
           {}
-          {errorMessage && (
+          {errorMessage ? (
             <View style={styles.errorContainer}>
               <Text style={styles.errorText}>{errorMessage}</Text>
             </View>
-          )}
+          ) : null}
 
           {}
           {Platform.OS === "web" ? (

@@ -10,9 +10,7 @@ config.resolver = {
   ...config.resolver,
   // キャッシュ最適化
   hasteImplModulePath: undefined,
-  // Firebase JS SDK互換性修正 (Expo SDK 53対応)
   sourceExts: [...sourceExts, 'cjs'],
-  unstable_enablePackageExports: false,
 };
 
 // ファイル監視最適化
