@@ -6,7 +6,6 @@ import type {
   GroupCreationResult,
 } from "../interfaces/IStoreService";
 import { getSupabase } from "./supabase-client";
-import { AESEncryption } from "@/common/common-utils/security/encryptionUtils";
 import { toAsciiEmail } from "./utils/asciiEmail";
 import { ValidationError, NetworkError } from "@/common/common-errors/AppErrors";
 
@@ -133,13 +132,11 @@ export class SupabaseStoreAdapter implements IStoreService {
 
       if (storeError) throw storeError;
 
-      const hashedPassword = AESEncryption.hashPassword(data.adminPassword);
       const { error: userError } = await supabase.from("users").insert({
         uid: adminUid,
         nickname: data.adminNickname,
         email: adminEmail,
         role: "master",
-        hashed_password: hashedPassword,
         store_id: data.storeId,
         is_active: true,
       });
@@ -176,15 +173,11 @@ export class SupabaseStoreAdapter implements IStoreService {
               });
             }
 
-            const memberHashedPassword = AESEncryption.hashPassword(
-              member.password
-            );
             await supabase.from("users").insert({
               uid: memberSignUp.user.id,
               nickname: member.nickname,
               email: memberEmail,
               role: member.role,
-              hashed_password: memberHashedPassword,
               color: member.color,
               hourly_wage: member.hourlyWage || null,
               store_id: data.storeId,

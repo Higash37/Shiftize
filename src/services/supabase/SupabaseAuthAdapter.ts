@@ -115,17 +115,11 @@ export class SupabaseAuthAdapter implements IAuthService {
         );
       }
 
-      const { AESEncryption } = await import(
-        "@/common/common-utils/security/encryptionUtils"
-      );
-      const hashedPassword = AESEncryption.hashPassword(password);
-
       const { error } = await supabase.from("users").insert({
         uid: newUserId,
         nickname: displayName,
         furigana: furigana || null,
         role: userRole,
-        hashed_password: hashedPassword,
         email: asciiEmail,
         color: color || "#4A90E2",
         store_id: storeId || "",
@@ -211,18 +205,6 @@ export class SupabaseAuthAdapter implements IAuthService {
       if (currentAuthUser && currentAuthUser.id === user.uid) {
         await supabase.auth.updateUser({ password: updates.password });
 
-        const { AESEncryption } = await import(
-          "@/common/common-utils/security/encryptionUtils"
-        );
-        const hashedPassword = AESEncryption.hashPassword(updates.password);
-
-        await supabase
-          .from("users")
-          .update({
-            hashed_password: hashedPassword,
-            current_password: null,
-          })
-          .eq("uid", user.uid);
       }
     }
 
@@ -273,17 +255,6 @@ export class SupabaseAuthAdapter implements IAuthService {
       throw new Error(`パスワード変更に失敗しました: ${updateError.message}`);
     }
 
-    const { AESEncryption } = await import(
-      "@/common/common-utils/security/encryptionUtils"
-    );
-    const hashedPassword = AESEncryption.hashPassword(newPassword);
-
-    await supabase
-      .from("users")
-      .update({
-        hashed_password: hashedPassword,
-      })
-      .eq("uid", user.id);
   }
 
   async createSecondaryEmailAccount(
@@ -325,17 +296,11 @@ export class SupabaseAuthAdapter implements IAuthService {
         });
       }
 
-      const { AESEncryption } = await import(
-        "@/common/common-utils/security/encryptionUtils"
-      );
-      const hashedPassword = AESEncryption.hashPassword(password);
-
       const userData: Record<string, unknown> = {
         uid: signUpData.user.id,
         nickname: originalUser.nickname,
         email: realEmail,
         role: originalUser.role,
-        hashed_password: hashedPassword,
         is_active: true,
         original_user_id: originalUser.uid,
       };
